@@ -1,0 +1,21 @@
+# git-alias-pack alias pack.
+# Wire it in once:
+#   git config --global include.path ~/.git-aliases/gitconfig.aliases
+[alias]
+    # status and staging
+    st = status -sb
+    unstage = reset HEAD --
+    amend = commit --amend --no-edit
+    fixup = commit --fixup
+    # branches
+    co = checkout
+    sw = switch
+    br = branch --sort=-committerdate --format='%(refname:short) %(committerdate:relative)'
+    # history
+    lg = log --graph --abbrev-commit --decorate --format='%C(bold blue)%h%C(reset) %C(dim white)%an%C(reset) %C(green)%s%C(reset)'
+    last = log -1 --stat
+    who = shortlog -sn --no-merges
+    # housekeeping
+    ri = rebase --interactive --autosquash
+    wip = !git add -A && git commit -m wip
+    aliases = config --get-regexp alias
