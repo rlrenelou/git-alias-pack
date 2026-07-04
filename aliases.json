@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "aliases": [
+    {"name": "st", "command": "status -sb", "description": "compact status with branch"},
+    {"name": "co", "command": "checkout", "description": "checkout shorthand"},
+    {"name": "sw", "command": "switch", "description": "switch branches"},
+    {"name": "br", "command": "branch --sort=-committerdate", "description": "branches by recent commit"},
+    {"name": "lg", "command": "log --graph --oneline --decorate", "description": "graph history"},
+    {"name": "last", "command": "log -1 --stat", "description": "show the last commit"},
+    {"name": "unstage", "command": "reset HEAD --", "description": "drop staged changes"},
+    {"name": "amend", "command": "commit --amend --no-edit", "description": "reuse the last message"},
+    {"name": "fixup", "command": "commit --fixup", "description": "stage a fixup commit"},
+    {"name": "ri", "command": "rebase -i --autosquash", "description": "squash fixups interactively"},
+    {"name": "wip", "command": "!git add -A && git commit -m wip", "description": "scratch checkpoint"},
+    {"name": "who", "command": "shortlog -sn --no-merges", "description": "commit counts by author"},
+    {"name": "aliases", "command": "config --get-regexp alias", "description": "list configured aliases"}
+  ]
+}
