@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "git alias pack",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "aliases"],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "aliases": {
+      "type": "array",
+      "minItems": 8,
+      "items": {"$ref": "#/$defs/alias"}
+    }
+  },
+  "$defs": {
+    "alias": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "command", "description"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]{0,19}$"
+        },
+        "command": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "description": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 80
+        }
+      }
+    }
+  }
+}
