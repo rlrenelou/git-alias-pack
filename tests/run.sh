@@ -52,6 +52,13 @@ else
     fail "guard allows a new branch"
 fi
 
+out="$(printf 'refs/heads/topic aaa refs/heads/topic %s\n' "$zero" | "$root/bin/git-guard.sh" 2>&1)" || true
+if [ -z "$out" ]; then
+    pass "guard ignores unprotected branches"
+else
+    fail "guard ignores unprotected branches"
+fi
+
 if printf 'refs/heads/main aaa refs/heads/main %s\n' "$zero" | GIT_GUARD_ALLOW=1 "$root/bin/git-guard.sh" >/dev/null 2>&1; then
     pass "guard honours GIT_GUARD_ALLOW"
 else
