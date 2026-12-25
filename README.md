@@ -47,6 +47,10 @@ stdin and stops any push that would drop commits from a protected branch.
 - branch deletions and brand new branches are left alone
 - the hook prints the offending sha and the branch it protects
 
+Limits: the hook only sees the refs git hands it for the remote being pushed, and
+only when it is installed in that repository. Treat it as a local safety net, not
+as server-side policy.
+
 ## Validating the pack
 
 `aliases.json` is the machine-readable copy of the pack. It is checked against
